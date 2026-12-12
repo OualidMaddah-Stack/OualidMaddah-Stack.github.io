@@ -57,7 +57,7 @@ h3{font-size:1.55rem;font-weight:600}
 .layers div{border:2px solid var(--steel);padding:.8rem 1rem 1rem;font-weight:500}
 .layers div div{margin-top:.7rem}
 .layers .core{background:var(--ink);border-color:var(--ink);color:#fff}
-.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem 3.5rem}
 .timeline{display:grid;grid-template-columns:11rem 1fr;gap:1.3rem 2rem;max-width:54rem}
 .timeline dt{color:var(--steel)}
 dd{margin:0}
