@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oualid Maddah, étudiant en réseaux, cloud et cybersécurité</title>
+<meta name="description" content="Portfolio d'Oualid Maddah, étudiant en Bachelor Réseaux, Cloud et Cybersécurité. Recherche un stage de PFE de 3 mois à partir d'avril 2027.">
+<meta property="og:title" content="Oualid Maddah, réseaux, cloud et cybersécurité">
+<meta property="og:description" content="Stage de PFE recherché, d'avril à juin 2027.">
+<meta property="og:image" content="https://oualidmaddah-stack.github.io/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="brand" href="#contenu">Oualid Maddah</a>
+  <nav aria-label="Navigation principale">
+    <a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="hero">
+  <div class="intro">
+    <img src="photo.jpg" alt="Portrait d'Oualid Maddah" width="112" height="112">
+    <h1>Je construis des infrastructures, puis j'apprends à les défendre.</h1>
+    <p>Étudiant en Bachelor Réseaux, Cloud et Cybersécurité à l'EST d'El Kelâa des Sraghna, je cherche un <strong>stage de PFE de 3 mois, d'avril à juin 2027</strong>.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:maddahoualid@gmail.com">M'écrire</a>
+      <a class="btn plain" href="CV_Oualid_Maddah.pdf" download>Télécharger le CV</a>
+    </div>
+  </div>
+
+  <div class="panel" id="panel" data-state="normal">
+    <div class="panel-head">
+      <h2>Attaquez la cuve</h2>
+      <p id="status" role="status">Procédé stable</p>
+    </div>
+    <svg id="chart" viewBox="0 0 560 250" role="img" aria-label="Courbe de pression de la cuve simulée, avec le seuil d'alerte à 2 900 kPa et la rupture à 3 114 kPa">
+      <line class="limit burst" x1="0" x2="560" y1="33" y2="33"/><text class="lbl burst" x="4" y="25">Rupture, 3 114 kPa</text>
+      <line class="limit warn" x1="0" x2="560" y1="97" y2="97"/><text class="lbl warn" x="4" y="89">Seuil de défense, 2 900 kPa</text>
+      <polyline id="trace" points="0,160 560,160"/>
+    </svg>
+    <div class="readout"><span id="value">2 690</span> kPa</div>
+    <div class="controls">
+      <button class="btn danger" id="attack" type="button">Lancer l'attaque</button>
+      <label><input type="checkbox" id="defence" checked> Défense active</label>
+    </div>
+    <p class="note">Reproduction simplifiée de mon projet de stage à l'OCP, mené sur le simulateur GRFICSv2. Les deux seuils viennent de mon rapport.</p>
+  </div>
+</section>
+
+<section id="projets">
+  <h2>Projets</h2>
+
+  <article class="project">
+    <div>
+      <h3>Défense active pour un système industriel</h3>
+      <p class="ctx">Stage technique à l'OCP Benguérir, avril et mai 2026</p>
+      <p>Le protocole Modbus TCP n'authentifie personne : un poste connecté au réseau peut donner des ordres à l'automate. Je l'ai vérifié en laboratoire, puis j'ai écrit une parade.</p>
+      <ul>
+        <li>Interception du trafic par ARP spoofing et lecture des trames avec Wireshark.</li>
+        <li>Injection de commandes avec Metasploit, puis avec un script Python.</li>
+        <li>Développement d'un IPS comportemental en Python, qui surveille la pression plutôt que les adresses IP.</li>
+      </ul>
+    </div>
+    <ol class="flow" aria-label="Fonctionnement de la défense">
+      <li><b>Observer</b> Mémoriser le comportement normal du procédé.</li>
+      <li><b>Détecter</b> Lever une alerte au-delà de 2 900 kPa.</li>
+      <li><b>Neutraliser</b> Écrire des valeurs sûres dans l'automate.</li>
+      <li><b>Rendre la main</b> Relancer la logique normale de l'automate.</li>
+    </ol>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Serveur web sécurisé sur Microsoft Azure</h3>
+      <p class="ctx">Projet de fin d'études du DUT, en binôme, 2026</p>
+      <p>Une machine virtuelle Ubuntu exposée sur Internet, avec plusieurs barrières successives entre le visiteur et le serveur.</p>
+      <ul>
+        <li>Réseau virtuel, sous-réseau dédié et accès SSH par clés RSA.</li>
+        <li>Redirection de tout le trafic HTTP vers HTTPS.</li>
+        <li>Audit final : seuls les ports 22, 80 et 443 sont ouverts.</li>
+      </ul>
+    </div>
+    <div class="layers" role="img" aria-label="Couches de protection, de l'extérieur vers l'intérieur : groupe de sécurité Azure, pare-feu UFW, Fail2Ban, puis Nginx en HTTPS">
+      <div>Network Security Group<div>Pare-feu UFW<div>Fail2Ban<div class="core">Nginx en HTTPS</div></div></div></div>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article>
+      <h3>Application multi-conteneurs</h3>
+      <p class="ctx">Docker Compose, Flask et Redis, en binôme, 2026</p>
+      <p>Une API qui compte les visites et garde son compteur après un redémarrage grâce à un volume. Images allégées par build multi-stage, puis test de charge sur 1 à 8 conteneurs derrière Nginx.</p>
+    </article>
+    <article>
+      <h3>Durcissement d'un serveur Linux</h3>
+      <p class="ctx">Rocky Linux, firewalld et SELinux, 2026</p>
+      <p>Installation de Nginx, gestion des comptes et des droits sudo, lecture des journaux. Réponse à un incident simulé : analyse des connexions, verrouillage du compte et création d'un compte d'audit.</p>
+    </article>
+    <article>
+      <h3>Supervision et Windows Server</h3>
+      <p class="ctx">Zabbix, Postfix et Active Directory</p>
+      <p>Surveillance d'un serveur Apache avec alertes par e-mail. Déploiement d'un domaine Active Directory avec DNS, DHCP et stratégies de groupe.</p>
+    </article>
+  </div>
+</section>
+
+<section id="parcours">
+  <h2>Parcours</h2>
+  <dl class="timeline">
+    <dt>2026 à 2027</dt><dd><b>Bachelor Réseaux, Cloud et Cybersécurité</b><br>EST d'El Kelâa des Sraghna, Université Cadi Ayyad. Au second semestre : sécurité du cloud, blockchain, intelligence artificielle et entrepreneuriat.</dd>
+    <dt>Avril à mai 2026</dt><dd><b>Stage technique en cybersécurité industrielle</b><br>OCP, Benguérir</dd>
+    <dt>2024 à 2026</dt><dd><b>DUT Gestion des Réseaux et Sécurité</b><br>EST de Ouarzazate, Université Ibn Zohr</dd>
+    <dt>Juin à juillet 2025</dt><dd><b>Stage d'initiation</b><br>NOMAC Maroc, centrale solaire Noor I. Découverte de la supervision SCADA et de la sécurité d'un site industriel.</dd>
+    <dt>2024</dt><dd><b>Baccalauréat Sciences physiques</b><br>Lycée qualifiant Sidi Daoud, Ouarzazate</dd>
+  </dl>
+</section>
+
+<section id="competences">
+  <h2>Compétences</h2>
+  <dl class="skills">
+    <div><dt>Réseaux</dt><dd>Cisco, VLAN, routage inter-VLAN, RIP, EIGRP, OSPF, BGP, ACL, DHCP, DNS</dd></div>
+    <div><dt>Cloud et virtualisation</dt><dd>Microsoft Azure, Docker, VMware, VirtualBox</dd></div>
+    <div><dt>Cybersécurité</dt><dd>Wireshark, Nmap, Kali Linux, UFW, Fail2Ban, TLS, SELinux</dd></div>
+    <div><dt>Systèmes</dt><dd>Ubuntu, Rocky Linux, Windows Server, Apache, Nginx</dd></div>
+    <div><dt>Supervision et simulation</dt><dd>Zabbix, Nagios, GNS3, Cisco Packet Tracer</dd></div>
+    <div><dt>Programmation</dt><dd>Python, Bash, PowerShell, C, SQL, HTML et CSS</dd></div>
+  </dl>
+  <div class="split">
+    <div><h3>Certifications</h3>
+      <ul><li>Fortinet Certified Fundamentals in Cybersecurity, 2025 à 2027</li><li>Fortinet, Technical Introduction to Cybersecurity 3.0, 2025</li><li>Cisco Networking Academy, Networking Basics, 2025</li><li>LinkedIn Learning, Introduction to Network Routing, 2025</li></ul></div>
+    <div><h3>Langues</h3>
+      <ul><li>Arabe et amazighe, langues maternelles</li><li>Anglais C1, EF SET 68/100</li><li>Français B1</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Un stage à pourvoir en avril 2027 ?</h2>
+  <p>Je suis mobile dans tout le Maroc et je réponds par e-mail.</p>
+  <ul>
+    <li><a href="mailto:maddahoualid@gmail.com">maddahoualid@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/oualid-maddah">LinkedIn</a></li>
+    <li><a href="https://github.com/OualidMaddah-Stack">GitHub</a></li>
+  </ul>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
